@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>安徽科技工程大学国旗护卫队</title>
+  <style>
+    :root {
+      --red: #b5121b;
+      --deep-red: #7d0910;
+      --ink: #17181b;
+      --muted: #686b73;
+      --paper: #f7f2e8;
+      --white: #ffffff;
+      --gold: #d8aa45;
+      --line: rgba(23, 24, 27, 0.12);
+      --shadow: 0 24px 70px rgba(21, 18, 15, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px clamp(18px, 5vw, 72px);
+      color: var(--white);
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0));
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      font-weight: 700;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #ffdd7a 0 17%, var(--gold) 18% 31%, var(--red) 32% 100%);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28);
+    }
+
+    .brand span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .nav-links a {
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: grid;
+      align-items: end;
+      padding: 116px clamp(18px, 7vw, 96px) 78px;
+      color: var(--white);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: url("assets/photos/d1029271b76e68a9f3c4601748355fc9.jpg") center 36% / cover no-repeat;
+      transform: scale(1.02);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(18, 9, 7, 0.82) 0%, rgba(18, 9, 7, 0.56) 43%, rgba(18, 9, 7, 0.16) 100%),
+        linear-gradient(0deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.06) 48%);
+    }
+
+    .hero-content {
+      width: min(860px, 100%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: #ffe4a3;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 42px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 780px;
+      font-size: clamp(42px, 7vw, 88px);
+      line-height: 1.03;
+      font-weight: 900;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    .hero-slogan {
+      margin: 24px 0 0;
+      max-width: 680px;
+      font-size: clamp(20px, 3vw, 34px);
+      line-height: 1.28;
+      font-weight: 800;
+      color: #fff8e8;
+    }
+
+    .hero-text {
+      margin: 20px 0 0;
+      max-width: 620px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 17px;
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 6px;
+      font-weight: 800;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .button.primary {
+      background: var(--gold);
+      color: #211400;
+    }
+
+    .button.secondary {
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      color: var(--white);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 86px clamp(18px, 6vw, 86px);
+    }
+
+    .section-inner {
+      width: min(1160px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(260px, 1fr);
+      gap: 34px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    .section-kicker {
+      margin: 0 0 10px;
+      color: var(--red);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(280px, 0.98fr);
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .intro-copy {
+      padding: clamp(28px, 5vw, 54px);
+      border-left: 5px solid var(--red);
+      background: rgba(255, 255, 255, 0.58);
+      box-shadow: var(--shadow);
+    }
+
+    .intro-copy p {
+      margin: 0;
+      color: #383a40;
+      font-size: 17px;
+      line-height: 2;
+    }
+
+    .intro-copy p + p {
+      margin-top: 18px;
+    }
+
+    .intro-photo {
+      min-height: 420px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .intro-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .motto-band {
+      background: var(--ink);
+      color: var(--white);
+      overflow: hidden;
+    }
+
+    .motto-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .motto-item {
+      min-height: 210px;
+      padding: 30px;
+      background: #202126;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .motto-number {
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .motto-item h3 {
+      margin: 30px 0 0;
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .spirit {
+      position: relative;
+      min-height: 430px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--white);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .spirit::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: url("assets/photos/21f22f9840a8e99d746cd9c1f804f058.jpg") center / cover no-repeat;
+    }
+
+    .spirit::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(90deg, rgba(125, 9, 16, 0.84), rgba(23, 24, 27, 0.76));
+    }
+
+    .spirit blockquote {
+      margin: 0;
+      width: min(920px, 100%);
+    }
+
+    .spirit p {
+      margin: 0;
+      font-size: clamp(34px, 7vw, 82px);
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .spirit cite {
+      display: block;
+      margin-top: 22px;
+      color: #ffe7ad;
+      font-style: normal;
+      font-weight: 800;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature {
+      min-height: 440px;
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+      display: flex;
+      align-items: flex-end;
+      padding: 28px;
+      isolation: isolate;
+    }
+
+    .feature img {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .feature::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(0deg, rgba(0, 0, 0, 0.76), rgba(0, 0, 0, 0.06));
+    }
+
+    .feature:hover img {
+      transform: scale(1.05);
+    }
+
+    .feature h3 {
+      margin: 0 0 10px;
+      font-size: 24px;
+    }
+
+    .feature p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.7;
+    }
+
+    .gallery-section {
+      background: #fffaf0;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 150px;
+      gap: 12px;
+    }
+
+    .gallery button {
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      background: transparent;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(25, 20, 16, 0.12);
+    }
+
+    .gallery button:nth-child(1),
+    .gallery button:nth-child(6),
+    .gallery button:nth-child(11) {
+      grid-column: span 6;
+      grid-row: span 2;
+    }
+
+    .gallery button:nth-child(2),
+    .gallery button:nth-child(3),
+    .gallery button:nth-child(4),
+    .gallery button:nth-child(5),
+    .gallery button:nth-child(7),
+    .gallery button:nth-child(8),
+    .gallery button:nth-child(9),
+    .gallery button:nth-child(10),
+    .gallery button:nth-child(12),
+    .gallery button:nth-child(13) {
+      grid-column: span 3;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .gallery button:hover img {
+      transform: scale(1.06);
+      filter: saturate(1.08) contrast(1.04);
+    }
+
+    .join {
+      background: linear-gradient(135deg, var(--deep-red), var(--red));
+      color: var(--white);
+    }
+
+    .join-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .join h2 {
+      max-width: 780px;
+    }
+
+    .join p {
+      max-width: 740px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .footer {
+      padding: 34px clamp(18px, 6vw, 86px);
+      background: #111216;
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      width: min(1160px, 100%);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      place-items: center;
+      padding: 28px;
+      background: rgba(0, 0, 0, 0.86);
+    }
+
+    .lightbox.active {
+      display: grid;
+    }
+
+    .lightbox img {
+      max-height: 86vh;
+      width: auto;
+      max-width: 94vw;
+      object-fit: contain;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 50%;
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .nav {
+        padding: 14px 18px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: 88vh;
+        padding: 96px 18px 54px;
+      }
+
+      .section-head,
+      .intro-grid,
+      .join-panel {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 62px 18px;
+      }
+
+      .intro-photo {
+        min-height: 300px;
+      }
+
+      .motto-grid,
+      .feature-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .feature {
+        min-height: 330px;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(6, 1fr);
+        grid-auto-rows: 118px;
+      }
+
+      .gallery button:nth-child(n) {
+        grid-column: span 3;
+        grid-row: span 1;
+      }
+
+      .gallery button:nth-child(1),
+      .gallery button:nth-child(6),
+      .gallery button:nth-child(11) {
+        grid-column: span 6;
+        grid-row: span 2;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .brand span {
+        font-size: 14px;
+      }
+
+      h1 {
+        font-size: 42px;
+      }
+
+      .hero-slogan {
+        font-size: 22px;
+      }
+
+      .hero-text {
+        font-size: 15px;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .motto-grid,
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .motto-item {
+        min-height: 160px;
+      }
+
+      .gallery {
+        display: block;
+      }
+
+      .gallery button {
+        width: 100%;
+        height: 230px;
+        margin-bottom: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav" aria-label="页面导航">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>安徽科技工程大学国旗护卫队</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#about">队伍简介</a>
+      <a href="#motto">班训精神</a>
+      <a href="#training">训练风采</a>
+      <a href="#gallery">光影相册</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-content reveal visible">
+        <p class="eyebrow">GUARD OF HONOR</p>
+        <h1>安徽科技工程大学国旗护卫队</h1>
+        <p class="hero-slogan">做捍卫国旗的钢铁战士</p>
+        <p class="hero-text">以青春守护国旗，以纪律锻造队伍。每一次升旗、每一次训练、每一次整齐划一的步伐，都是对热爱与责任的郑重回答。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#gallery">查看风采</a>
+          <a class="button secondary" href="#motto">了解精神</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">ABOUT US</p>
+            <h2>在国旗下集合，在使命中成长</h2>
+          </div>
+          <p class="lead">国旗护卫队承担校园升旗仪式与相关礼仪任务，也在日复一日的训练中磨炼意志、塑造品格、凝聚集体。</p>
+        </div>
+        <div class="intro-grid">
+          <div class="intro-copy reveal">
+            <p>安徽科技工程大学国旗护卫队是一支以守护国旗尊严、展现青年风貌为使命的学生队伍。队员们以严整队列、昂扬姿态和坚定信念，完成每一次庄严的升旗任务。</p>
+            <p>我们秉持“爱国、拓新、团结、严谨”的班训，把“重任在肩严律己”的精神落实在训练与行动里，让青春在国旗下闪光。</p>
+          </div>
+          <div class="intro-photo reveal">
+            <img src="assets/photos/a95be94212300bf77162d8e78a1eb885.jpg" alt="国旗护卫队风采照片" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="motto" class="motto-band">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">OUR MOTTO</p>
+            <h2>班训</h2>
+          </div>
+          <p class="lead">四个词，是训练场上的要求，也是每一名队员向内生长的方向。</p>
+        </div>
+        <div class="motto-grid reveal">
+          <article class="motto-item"><span class="motto-number">01</span><h3>爱国</h3></article>
+          <article class="motto-item"><span class="motto-number">02</span><h3>拓新</h3></article>
+          <article class="motto-item"><span class="motto-number">03</span><h3>团结</h3></article>
+          <article class="motto-item"><span class="motto-number">04</span><h3>严谨</h3></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="spirit">
+      <blockquote class="reveal">
+        <p>重任在肩严律己</p>
+        <cite>国旗班精神</cite>
+      </blockquote>
+    </section>
+
+    <section id="training">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">TRAINING</p>
+            <h2>训练风采</h2>
+          </div>
+          <p class="lead">挺拔的军姿、整齐的摆臂、坚定的眼神，都是国旗护卫队日常训练留下的印记。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature reveal">
+            <img src="assets/photos/11a34ce75152e74248d271c5562a4138.jpg" alt="队列训练" />
+            <div><h3>队列如一</h3><p>把动作练到整齐，把责任落在脚下。</p></div>
+          </article>
+          <article class="feature reveal">
+            <img src="assets/photos/0ca06285d57075d40bdfa8e5748d1ebf.jpg" alt="训练瞬间" />
+            <div><h3>严于律己</h3><p>每一次细节打磨，都是对国旗的敬意。</p></div>
+          </article>
+          <article class="feature reveal">
+            <img src="assets/photos/fced8766c28fdb17ad92e4756a650291.jpg" alt="国旗护卫队仪式" />
+            <div><h3>青春担当</h3><p>在集体中淬炼，在使命中成长。</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery-section">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">GALLERY</p>
+            <h2>光影相册</h2>
+          </div>
+          <p class="lead">点击照片可放大查看。这里保留第一版全部素材，后续可以继续增删、排序和替换主图。</p>
+        </div>
+        <div class="gallery reveal" aria-label="国旗护卫队照片墙">
+          <button type="button"><img src="assets/photos/d1029271b76e68a9f3c4601748355fc9.jpg" alt="国旗护卫队照片 1" /></button>
+          <button type="button"><img src="assets/photos/0c481e4c55483f8270076824253b1074.jpg" alt="国旗护卫队照片 2" /></button>
+          <button type="button"><img src="assets/photos/0ca06285d57075d40bdfa8e5748d1ebf.jpg" alt="国旗护卫队照片 3" /></button>
+          <button type="button"><img src="assets/photos/11a34ce75152e74248d271c5562a4138.jpg" alt="国旗护卫队照片 4" /></button>
+          <button type="button"><img src="assets/photos/1270fc4fd23a0a1c3f42d429ce760a1c.jpg" alt="国旗护卫队照片 5" /></button>
+          <button type="button"><img src="assets/photos/1919e03f25518385c638e031ef0da6ed.jpg" alt="国旗护卫队照片 6" /></button>
+          <button type="button"><img src="assets/photos/21f22f9840a8e99d746cd9c1f804f058.jpg" alt="国旗护卫队照片 7" /></button>
+          <button type="button"><img src="assets/photos/3413a2e7574e46c262dae440bedbcd0f.jpg" alt="国旗护卫队照片 8" /></button>
+          <button type="button"><img src="assets/photos/60eb2fc1e0f78bd00d8f5b4bc9d1992f.jpg" alt="国旗护卫队照片 9" /></button>
+          <button type="button"><img src="assets/photos/8ba656f9ac03401190729327da4cf394.jpg" alt="国旗护卫队照片 10" /></button>
+          <button type="button"><img src="assets/photos/a95be94212300bf77162d8e78a1eb885.jpg" alt="国旗护卫队照片 11" /></button>
+          <button type="button"><img src="assets/photos/b9111adfee49cd2d9909a9f3aba40fef.jpg" alt="国旗护卫队照片 12" /></button>
+          <button type="button"><img src="assets/photos/fced8766c28fdb17ad92e4756a650291.jpg" alt="国旗护卫队照片 13" /></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="join">
+      <div class="section-inner join-panel reveal">
+        <div>
+          <p class="section-kicker">JOIN US</p>
+          <h2>以青春之名，奔赴国旗下的热爱</h2>
+          <p class="lead">愿你有挺直脊梁的勇气，也有并肩前行的热忱。加入国旗护卫队，成为捍卫国旗的钢铁战士。</p>
+        </div>
+        <a class="button primary" href="#top">回到顶部</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>安徽科技工程大学国旗护卫队</span>
+      <span>爱国 · 拓新 · 团结 · 严谨</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="关闭预览">×</button>
+    <img src="" alt="放大的国旗护卫队照片" />
+  </div>
+
+  <script>
+    const revealItems = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+
+    revealItems.forEach((item) => observer.observe(item));
+
+    const lightbox = document.querySelector('.lightbox');
+    const lightboxImage = lightbox.querySelector('img');
+    const closeButton = document.querySelector('.lightbox-close');
+
+    document.querySelectorAll('.gallery button').forEach((button) => {
+      button.addEventListener('click', () => {
+        const image = button.querySelector('img');
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightbox.classList.add('active');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    const closeLightbox = () => {
+      lightbox.classList.remove('active');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImage.src = '';
+    };
+
+    closeButton.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
+    });
+  </script>
+</body>
+</html>
